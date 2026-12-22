@@ -18,37 +18,62 @@
   body { background:var(--bg); color:var(--fg); font-family:'Departure Mono', ui-monospace, monospace; }
   a { text-decoration:none; }
   button { font:inherit; cursor:pointer; }
-  .wrap { max-width:880px; margin:0 auto; padding:0 28px 120px; display:flex; flex-direction:column; }
-  header { display:flex; align-items:center; justify-content:space-between; padding:28px 0; }
-  .brand { font-size:14px; color:var(--accent); }
-  .lang { font-size:13px; color:var(--muted); background:none; border:1px solid var(--border); border-radius:999px; padding:6px 14px; transition:.15s; }
-  .lang:hover { color:var(--fg); border-color:var(--accent); }
-  main { display:flex; flex-direction:column; gap:72px; padding-top:64px; }
-  section { display:flex; flex-direction:column; gap:16px; }
-  .hero { gap:20px; }
-  .kicker { font-size:13px; color:var(--accent); }
-  h1 { margin:0; font-size:60px; font-weight:400; line-height:1.05; }
-  .sub { margin:0; font-size:20px; line-height:1.55; color:var(--muted); max-width:580px; text-wrap:pretty; }
-  .links { display:flex; gap:24px; padding-top:8px; flex-wrap:wrap; }
-  .links a { font-size:14px; color:var(--fg); border-bottom:1px solid var(--accent); padding-bottom:2px; transition:.15s; }
-  .links a:hover { color:var(--accent); }
-  h2 { margin:0; font-size:13px; font-weight:400; color:var(--accent); }
-  .note { margin:0; font-size:16px; color:var(--muted); max-width:560px; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; padding-top:4px; }
-  .chip { font-size:13px; color:var(--muted); border:1px solid var(--border); border-radius:4px; padding:6px 12px; }
-  .projects { gap:0; }
+  .wrap { max-width:1016px; margin:auto; padding:0 32px 70px; }
+  header, .brand, .controls, .links, .links a, h2, button { display:flex; align-items:center; }
+  header { justify-content:space-between; padding:28px 0; border-bottom:1px solid var(--border); }
+  .brand { font-size:17px; gap:10px; }
+  .brand svg, h2, .kicker, .links svg { color:var(--accent); }
+  .controls { gap:10px; }
+  button, .chip { color:var(--fg); background:color-mix(in srgb,var(--fg) 4%,var(--bg)); border:1px solid var(--border); border-radius:6px; }
+  button { height:36px; padding:0 10px; gap:8px; font-size:13px; }
+  :root.light { --accent:#087038; }
+  .light .sun, :root:not(.light) .moon { display:none; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+  button:hover, .links a:hover { color:var(--accent); border-color:var(--accent); }
+  main, section { display:flex; flex-direction:column; gap:60px; }
+  section { gap:18px; }
+  .hero { position:relative; padding:70px 0 14px; gap:22px; }
+  .computer { position:absolute; right:0; top:55%; transform:translateY(-50%); width:33%; color:var(--accent); }
+  .kicker { font-size:14px; }
+  .kicker::before { content:""; display:inline-block; width:8px; height:8px; background:currentColor; margin-right:12px; box-shadow:0 0 12px #4ade8088; }
+  h1 { margin:0; font-size:clamp(40px,6vw,68px); font-weight:400; line-height:1.1; letter-spacing:-.045em; }
+  h1::after { content:""; display:inline-block; width:.46em; height:.1em; background:var(--accent); margin-left:.08em; }
+  .sub, .note, .proj .desc, .contact .big { font-family:system-ui,sans-serif; }
+  .sub, .note { margin:0; line-height:1.65; color:var(--muted); }
+  .sub { font-size:18px; max-width:min(60%,550px); text-wrap:pretty; }
+  .links { gap:26px; padding-top:6px; flex-wrap:wrap; }
+  .links a { font-size:15px; color:var(--fg); gap:8px; padding:5px 0; }
+  .links a::after { content:"↗"; color:var(--muted); }
+  h2 { margin:0; gap:10px; font-size:18px; font-weight:400; }
+  h2::before { content:"//"; }
+  h2::after { content:""; flex:1; height:1px; background:var(--border); margin-left:10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:9px; }
+  .chip { font-size:14px; padding:8px 13px; }
+  .proj:first-child { border:0; }
   .proj { display:grid; grid-template-columns:180px 1fr auto; gap:24px; align-items:baseline; padding:20px 0; border-top:1px solid var(--line); }
   .proj .name { font-size:15px; color:var(--fg); }
   .proj .desc { font-size:16px; line-height:1.5; color:var(--muted); }
+  .all-projects { align-self:flex-start; font-size:14px; color:var(--accent); }
+  .all-projects:hover { text-decoration:underline; }
   .proj .repo { font-size:13px; color:var(--accent); transition:.15s; }
   .proj .repo:hover { color:var(--fg); }
   .contact { border:1px solid var(--border); border-radius:8px; padding:32px; gap:12px; }
   .contact .big { margin:0; font-size:22px; color:var(--fg); max-width:520px; text-wrap:pretty; }
   .contact .cta { font-size:16px; color:var(--accent); align-self:flex-start; border-bottom:1px solid var(--accent); padding-bottom:2px; transition:.15s; }
   .contact .cta:hover { color:var(--fg); border-color:var(--fg); }
-  footer { font-size:12px; color:#525252; }
-  @media (max-width:640px) {
-    h1 { font-size:42px; }
+  footer { font-size:12px; color:var(--muted); }
+  @media (max-width:740px) {
+    .wrap { padding:0 20px 48px; }
+    header { padding:18px 0; }
+    main { gap:44px; }
+    .hero { padding:38px 0 0; gap:16px; }
+    .sub { max-width:none; font-size:16px; }
+    .computer { position:static; transform:none; width:160px; align-self:center; order:-1; }
+    h1 { font-size:10vw; }
+    .links { gap:clamp(7px, calc(15vw - 41px), 14px); }
+    .links a { font-size:13px; gap:5px; }
+    .contact { padding:20px; }
+    .chip { padding:7px 10px; font-size:13px; }
     .proj { grid-template-columns:1fr; gap:6px; }
     .proj .repo { justify-self:start; }
   }
@@ -57,25 +82,42 @@
 <body>
   <div class="wrap">
     <header>
-      <span class="brand">thiago.dev</span>
-      <div style="display:flex;gap:8px">
-        <button class="lang" id="theme" style="width:42px;text-align:center">☾</button>
-        <button class="lang" id="lang"></button>
+      <span class="brand"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5l7 7-7 7M12 19h10"/></svg>thiago.dev</span>
+      <div class="controls">
+        <button class="lang" id="theme" ><span class="sun"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg></span><span class="moon"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></span></button>
+        <button class="lang" id="lang"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg><span data-k="switchLabel"></span></button>
       </div>
     </header>
     <main>
       <section class="hero">
         <span class="kicker" data-k="kicker"></span>
+        <svg class="computer" aria-hidden="true" viewBox="0 0 100 86" fill="currentColor" shape-rendering="crispEdges">
+          <defs>
+            <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><rect width=".55" height=".55"/></pattern>
+            <pattern id="shade" width="2" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0zM1 1h1v1H1z"/></pattern>
+            <pattern id="keys" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="2"/></pattern>
+          </defs>
+          <path opacity=".36" fill="url(#dots)" d="M5 5h91v76H5z"/>
+          <path d="M15 13h1v3h3v1h-3v3h-1v-3h-3v-1h3zM83 27h2v4h4v2h-4v4h-2v-4h-4v-2h4zM9 48h1v2h2v1h-2v2H9v-2H7v-1h2zM74 7h2v2h-2zM90 57h2v2h-2z"/>
+          <path fill="var(--bg)" stroke="currentColor" stroke-width="2" d="M24 17h2v-2h4v-2h41v2h2v32h-2v2h-5v5H29v-5h-5z"/>
+          <path fill="url(#shade)" d="M65 15h7v32h-7zM30 49h35v5H30z"/>
+          <path d="M25 16h40v2H25zM63 18h2v31h-2zM25 47h39v2H25zM28 20h32v2H28zM27 22h2v19h-2zM59 22h2v19h-2zM28 41h32v2H28zM55 44h5v2h-5z"/>
+          <path opacity=".12" d="M29 22h30v19H29z"/>
+          <path d="M35 26h2v2h2v2h2v3h-2v2h-2v2h-2v-3h2v-2h2v-1h-2v-2h-2zM43 35h9v2h-9z"/>
+          <path fill="var(--bg)" stroke="currentColor" stroke-width="2" d="M20 54h48v11H20zM68 54l6-4v11l-6 4zM20 68h43l-5 8H15zM15 76v2h43v-2"/>
+          <path fill="url(#keys)" d="M22 69h37l-3 5H19z"/>
+          <path d="M24 58h3v3h-3zM29 58h2v3h-2zM47 58h17v2H47zM72 64h9v2h-9zM81 66h2v4h-2zM74 70h7v2h-7zM72 72h2v2h-2zM68 74h9v4h-9z"/>
+        </svg>
         <h1>thiago chagas</h1>
         <p class="sub" data-k="heroSub"></p>
         <div class="links">
-          <a href="https://github.com/tqchagas">github &rarr;</a>
-          <a href="https://linkedin.com/in/tqchagas">linkedin &rarr;</a>
-          <a href="mailto:tqchagas@gmail.com">email &rarr;</a>
+          <a href="https://github.com/tqchagas"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 22v-4q0-2 1-2Q3 15 3 9q0-2 2-4V2l4 2h6l4-2v3q2 2 2 4 0 6-7 7 1 0 1 2v4M9 20Q5 21 4 18l-2-1"/></svg>github</a>
+          <a href="https://linkedin.com/in/tqchagas"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 3h18v18H3zM7 10v8m0-12v2m4 10v-8m0 4q6-8 6 0v4"/></svg>linkedin</a>
+          <a href="mailto:tqchagas@gmail.com"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 4h20v16H2zM2 5l10 8L22 5"/></svg>email</a>
         </div>
       </section>
       <section>
-        <h2>&rarr; <span data-k="stackLabel"></span></h2>
+        <h2><span data-k="stackLabel"></span></h2>
         <p class="note" data-k="stackNote"></p>
         <div class="chips">
           <span class="chip">Go</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span>
@@ -84,11 +126,12 @@
         </div>
       </section>
       <section class="projects">
-        <h2 style="margin-bottom:0">&rarr; <span data-k="projectsLabel"></span></h2>
+        <h2><span data-k="projectsLabel"></span></h2>
         <div id="proj-list"></div>
+        <a class="all-projects" href="https://github.com/tqchagas?tab=repositories" data-k="allProjects"></a>
       </section>
       <section class="contact">
-        <h2>&rarr; <span data-k="contactLabel"></span></h2>
+        <h2><span data-k="contactLabel"></span></h2>
         <p class="big" data-k="contactNote"></p>
         <a class="cta" href="mailto:tqchagas@gmail.com" data-k="contactCta"></a>
       </section>
@@ -105,9 +148,10 @@
       contactNote:'Aberto a propostas — backend sênior, remoto. Respondo rápido.',
       contactCta:'manda um email →',
       footer:'© 2026 thiago chagas · feito à mão · hospedado no github pages',
-      p1:'Fila de jobs em Go com retries e dead-letter queue. Sem broker externo — só Postgres.',
-      p2:'Rate limiting distribuído em cima de advisory locks do Postgres. Uma tabela, zero Redis.',
-      p3:'CLI de migração de schema com dry-run e rollback gerado automaticamente.'
+      allProjects:'ver todos no github ↗',
+      'imovel-radar':'API de transações imobiliárias que usa dados públicos do ITBI para consultar preços de venda em Belo Horizonte.',
+      notchcore:'Painel em SwiftUI que reúne ferramentas de desenvolvimento com IA no recorte da tela do Mac.',
+      pescaria:'Jogo de pesca no navegador com trocas em tempo real via WebSockets e dados salvos em SQLite.'
     },
     en: {
       switchLabel:'pt', kicker:'backend · go · postgres · 8 yrs',
@@ -117,30 +161,29 @@
       contactNote:'Open to offers — senior backend, remote. I reply fast.',
       contactCta:'drop me an email →',
       footer:'© 2026 thiago chagas · handmade · hosted on github pages',
-      p1:'Job queue in Go with retries and a dead-letter queue. No external broker — just Postgres.',
-      p2:'Distributed rate limiting on top of Postgres advisory locks. One table, zero Redis.',
-      p3:'Schema migration CLI with dry-run and auto-generated rollback.'
+      allProjects:'view all on github ↗',
+      'imovel-radar':'Real estate API that uses public property transfer tax records to show sale prices in Belo Horizonte.',
+      notchcore:'A SwiftUI dashboard that puts AI development tools in the MacBook notch.',
+      pescaria:'Browser fishing game with real-time trading over WebSockets and SQLite storage.'
     }
   };
-  const PROJECTS = [
-    { name:'filaforte', link:'https://github.com/tqchagas/filaforte', key:'p1' },
-    { name:'ratelimit-pg', link:'https://github.com/tqchagas/ratelimit-pg', key:'p2' },
-    { name:'migrador', link:'https://github.com/tqchagas/migrador', key:'p3' }
-  ];
+  const PROJECTS = ['imovel-radar', 'notchcore', 'pescaria'];
   let lang = localStorage.getItem('td-lang') || 'pt';
   function render() {
     const t = COPY[lang];
     document.documentElement.lang = lang;
-    document.getElementById('lang').textContent = t.switchLabel;
+    themeBtn.setAttribute('aria-label', lang === 'pt' ? 'Alternar tema' : 'Toggle theme');
+    document.getElementById('lang').setAttribute('aria-label', lang === 'pt' ? 'English' : 'Português');
     document.querySelectorAll('[data-k]').forEach(el => { el.textContent = t[el.dataset.k]; });
     const list = document.getElementById('proj-list');
     list.innerHTML = '';
-    PROJECTS.forEach(p => {
+    PROJECTS.forEach(repo => {
       const row = document.createElement('div');
       row.className = 'proj';
-      const name = document.createElement('span'); name.className = 'name'; name.textContent = p.name;
-      const desc = document.createElement('span'); desc.className = 'desc'; desc.textContent = t[p.key];
-      const a = document.createElement('a'); a.className = 'repo'; a.href = p.link; a.textContent = t.viewRepo;
+      const name = document.createElement('span'); name.className = 'name'; name.textContent = repo;
+      const desc = document.createElement('span'); desc.className = 'desc'; desc.textContent = t[repo];
+      const a = document.createElement('a'); a.className = 'repo'; a.href = 'https://github.com/tqchagas/' + repo;
+      a.setAttribute('aria-label', t.viewRepo + ' ' + repo); a.textContent = t.viewRepo;
       row.append(name, desc, a);
       list.appendChild(row);
     });
@@ -153,11 +196,11 @@
   const themeBtn = document.getElementById('theme');
   let theme = localStorage.getItem('td-theme') || 'dark';
   if (theme === 'light') document.documentElement.classList.add('light');
-  themeBtn.textContent = theme === 'light' ? '☀' : '☾';
+
   themeBtn.addEventListener('click', () => {
     theme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.classList.toggle('light');
-    themeBtn.textContent = theme === 'light' ? '☀' : '☾';
+
     localStorage.setItem('td-theme', theme);
   });
   render();
